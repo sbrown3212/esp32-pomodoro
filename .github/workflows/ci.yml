@@ -7,11 +7,14 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Each action is pinned to a major version tag, which takes fixes but not breaking changes.
+      # These majors run on Node 24; the earlier ones ran on Node 20, which GitHub runners deprecate.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
+          # PlatformIO needs only a supported Python 3, so take the newest rather than pin one that goes end-of-life.
           python-version: "3.x"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.platformio
